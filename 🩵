@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🩵</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(180deg,#081229,#16213e,#2c5364);
+    overflow:hidden;
+}
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(2px 2px at 20% 30%,white,transparent),
+    radial-gradient(2px 2px at 70% 20%,white,transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%,white,transparent),
+    radial-gradient(2px 2px at 90% 60%,white,transparent),
+    radial-gradient(1.5px 1.5px at 15% 70%,white,transparent);
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.5;}
+    to{opacity:1;}
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+.heart{
+    font-size:90px;
+    cursor:pointer;
+    transition:.3s;
+    animation:beat 1.2s infinite;
+}
+
+.heart:hover{
+    transform:scale(1.15);
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.12);}
+}
+
+.message{
+    margin-top:30px;
+    font-size:32px;
+    color:#d9f4ff;
+    opacity:0;
+    transition:1s;
+    min-height:40px;
+}
+
+.show{
+    opacity:1;
+}
+
+#sub{
+    margin-top:15px;
+    font-size:18px;
+    color:#d6ecff;
+    opacity:0;
+    transition:1.5s;
+}
+</style>
+
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+    <div class="heart" onclick="showMessage()">🩵</div>
+
+    <div class="message" id="text"></div>
+
+    <div id="sub">
+        Chúc bé có một giấc mơ thật đẹp 🌙✨
+    </div>
+</div>
+
+<script>
+const msg="Chúc bé ngủ ngon 🩵";
+let done=false;
+
+function showMessage(){
+
+    if(done) return;
+    done=true;
+
+    const text=document.getElementById("text");
+    const sub=document.getElementById("sub");
+
+    text.classList.add("show");
+
+    let i=0;
+
+    const typing=setInterval(()=>{
+        text.innerHTML+=msg.charAt(i);
+        i++;
+
+        if(i>=msg.length){
+            clearInterval(typing);
+            setTimeout(()=>{
+                sub.style.opacity=1;
+            },500);
+        }
+
+    },100);
+}
+</script>
+
+</body>
+</html>
